@@ -856,6 +856,10 @@ namespace Robust.Shared.Network
             netConfig.FragmentGroupTimeout = _config.GetCVar(CVars.NetFragmentGroupTimeout);
             netConfig.MaximumFragmentReassemblyBytes = _config.GetCVar(CVars.NetMaxFragmentReassemblyBytes); // Starlight-edit
 
+            // Game states are sent unreliably and are often larger than the MTU.
+            // Let Lidgren fragment them instead of hoping the ISP does it well.
+            netConfig.UnreliableSizeBehaviour = NetUnreliableSizeBehaviour.NormalFragmentation;
+
             return netConfig;
         }
 
